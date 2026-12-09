@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Happy Birthday ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-top:#190b14;
+  --bg-mid:#28111e;
+  --bg-bot:#140810;
+  --ink:#fdf2eb;
+  --rose:#ff5e84;
+  --rose2:#ffa3b8;
+  --btn:#d93860;
+  --gold:#f5c97b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  height:100%;
+  height:100dvh;
+  width:100vw;
+  overscroll-behavior:none;
+  background:var(--bg-top);
+}
+body{
+  font-family:'Lora',serif;
+  color:var(--ink);
+  overflow:hidden;
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 50%,var(--bg-bot) 100%);
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(circle at 50% 15%,rgba(245,201,123,.14),transparent 55%),
+    radial-gradient(circle at 50% 85%,rgba(255,94,132,.14),transparent 55%);
+}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{
+  position:absolute;
+  top:-20px;
+  width:8px;
+  height:8px;
+  background:radial-gradient(circle,#fff,var(--gold));
+  border-radius:50%;
+  opacity:.75;
+  box-shadow:0 0 10px var(--gold);
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(112vh) translateX(40px)}}
+
+.scene{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+  text-align:center;
+  z-index:2;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(18px) scale(.97);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+
+.flash{position:fixed;inset:0;background:#fff6e8;z-index:50;opacity:0;pointer-events:none;transition:opacity .35s}
+.flash.go{opacity:1}
+
+.sm{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.script{font-family:'Great Vibes',cursive;font-size:48px;color:var(--rose2);line-height:1.05;margin-top:2px;text-shadow:0 4px 20px rgba(255,94,132,.42)}
+.sub{font-size:12px;opacity:.88;margin:6px 0 16px;max-width:300px;color:#f5ded6}
+.heart{color:var(--gold);font-size:16px;text-shadow:0 0 10px rgba(245,201,123,.7)}
+
+.btn{
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(135deg,#ff7094,var(--btn));
+  color:#fff;
+  border:1px solid rgba(245,201,123,.55);
+  border-radius:14px;
+  padding:12px 30px;
+  font-size:15px;
+  box-shadow:0 10px 24px -6px rgba(217,56,96,.65);
+  cursor:pointer;
+  margin-top:16px;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.38;pointer-events:none}
+
+.pill{
+  font-size:12px;
+  background:rgba(255,255,255,.09);
+  color:var(--gold);
+  border:1px solid rgba(245,201,123,.32);
+  border-radius:20px;
+  padding:6px 16px;
+  margin-top:12px;
+  backdrop-filter:blur(6px);
+}
+
+.polaroid{
+  background:#fffaf4;
+  padding:10px 10px 30px;
+  box-shadow:0 14px 32px -6px rgba(0,0,0,.65);
+  border:1px solid rgba(245,201,123,.45);
+  position:relative;
+  border-radius:4px;
+}
+.polaroid img,.ph{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#f3b3ad,#c9475a)}
+.polaroid::before{content:'';position:absolute;top:-10px;left:50%;width:58px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(245,201,123,.55)}
+.polaroid::after{content:'♥';position:absolute;right:10px;bottom:7px;color:var(--rose)}
+
+/* 1 KEYPAD */
+.dots{display:flex;gap:12px;margin:8px 0 14px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--gold);transition:.2s}
+.dots i.f{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.pad{
+  display:grid;
+  grid-template-columns:repeat(3,56px);
+  gap:11px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(245,201,123,.25);
+  padding:16px;
+  border-radius:22px;
+  backdrop-filter:blur(8px);
+}
+.pad button{
+  height:56px;
+  border-radius:50%;
+  border:1px solid rgba(245,201,123,.28);
+  background:rgba(255,255,255,.11);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+  cursor:pointer;
+  transition:.15s;
+}
+.pad button:active{transform:scale(.9);background:var(--rose);border-color:var(--gold)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* 2 STARLIGHT WISH JAR */
+.jar-wrap{position:relative;width:240px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:6px 0}
+.jar{
+  width:156px;height:190px;border-radius:26px 26px 34px 34px;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+  border:2px solid rgba(245,201,123,.65);
+  box-shadow:0 16px 36px rgba(0,0,0,.55),inset 0 0 26px rgba(245,201,123,.22);
+  position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s;
+}
+.jar:active{transform:scale(.95)}
+.jar-lid{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  width:110px;height:18px;border-radius:8px;
+  background:linear-gradient(90deg,#c5923e,#ffe29e,#c5923e);
+  box-shadow:0 4px 10px rgba(0,0,0,.45);
+}
+.jar-stars{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px}
+.j-star{font-size:24px;color:var(--gold);text-shadow:0 0 12px var(--gold);transition:.5s;animation:pulseStar 1.8s infinite alternate}
+.j-star.used{opacity:.22;transform:scale(.75);animation:none}
+@keyframes pulseStar{to{transform:scale(1.18) rotate(12deg)}}
+.wish-banner{
+  min-height:48px;display:flex;align-items:center;justify-content:center;
+  font-family:'Caveat',cursive;font-size:24px;color:#fff;
+  background:rgba(255,94,132,.18);border:1px solid rgba(245,201,123,.4);
+  border-radius:14px;padding:8px 18px;margin-top:10px;max-width:300px;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+
+/* 3 VINYL RECORD PLAYER */
+.vinyl-box{
+  position:relative;width:240px;height:240px;display:flex;align-items:center;justify-content:center;
+  margin:6px 0;cursor:pointer;
+}
+.vinyl{
+  width:210px;height:210px;border-radius:50%;
+  background:
+    radial-gradient(circle,var(--gold) 0 12px,#d93860 13px 38px,#141418 39px 100%);
+  box-shadow:0 16px 38px rgba(0,0,0,.7),0 0 0 3px rgba(245,201,123,.4);
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.vinyl::before{
+  content:'';position:absolute;inset:14px;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.16);
+}
+.vinyl::after{
+  content:'';position:absolute;inset:28px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+}
+.vinyl.spin{animation:spinDisc 4.5s linear infinite}
+@keyframes spinDisc{to{transform:rotate(360deg)}}
+.tonearm{
+  position:absolute;top:8px;right:12px;width:12px;height:110px;
+  background:linear-gradient(#ffe29e,#b78432);border-radius:6px;
+  transform-origin:top center;transform:rotate(-28deg);
+  transition:transform .6s ease;box-shadow:0 4px 10px rgba(0,0,0,.5);
+}
+.tonearm.play{transform:rotate(14deg)}
+.lyric-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(245,201,123,.35);
+  border-radius:14px;padding:10px 16px;max-width:300px;margin-top:8px;
+  font-style:italic;font-size:13px;color:#ffe9df;min-height:46px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* 4 CINEMATIC FILM STRIP */
+.film-track{
+  width:100vw;max-width:440px;overflow-x:auto;display:flex;gap:14px;
+  padding:16px 24px;scroll-snap-type:x mandatory;scrollbar-width:none;
+  background:rgba(12,5,9,.75);border-top:3px dashed var(--gold);border-bottom:3px dashed var(--gold);
+  margin:10px 0;
+}
+.film-track::-webkit-scrollbar{display:none}
+.film-frame{
+  flex:0 0 185px;height:225px;scroll-snap-align:center;
+  background:#fffaf4;padding:8px 8px 26px;border-radius:4px;
+  box-shadow:0 10px 24px rgba(0,0,0,.6);position:relative;cursor:pointer;
+  transition:transform .25s;
+}
+.film-frame:active{transform:scale(.96)}
+.film-frame img,.film-frame .ph{width:100%;height:100%;object-fit:cover}
+.film-cap{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-size:16px;color:#4a1c2a}
+
+/* 5 CRYSTAL BALL HOLD TO REVEAL */
+.orb-wrap{position:relative;width:210px;height:210px;display:flex;align-items:center;justify-content:center;margin:8px 0}
+.orb{
+  width:185px;height:185px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(255,94,132,.35) 45%,rgba(42,14,32,.95) 85%);
+  border:2px solid var(--gold);
+  box-shadow:0 0 32px rgba(245,201,123,.35),inset 0 0 28px rgba(255,163,184,.5);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  cursor:pointer;user-select:none;touch-action:none;transition:transform .2s,box-shadow .3s;
+}
+.orb.charging{transform:scale(1.06);box-shadow:0 0 55px rgba(245,201,123,.85),inset 0 0 36px #fff}
+.orb-text{font-family:'Caveat',cursive;font-size:21px;color:#fff;line-height:1.25;text-shadow:0 2px 10px #000}
+.orb-bar{width:180px;height:6px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin-top:8px}
+.orb-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .08s linear}
+
+/* 6 CRAZY GANG SWIPEABLE CARD DECK */
+.deck-stage{position:relative;width:230px;height:275px;margin:8px 0;touch-action:none}
+.deck-card{
+  position:absolute;inset:0;background:#fffaf4;padding:10px 10px 34px;
+  border-radius:6px;border:1px solid rgba(245,201,123,.55);
+  box-shadow:0 16px 34px rgba(0,0,0,.65);
+  transition:transform .45s cubic-bezier(.2,1.25,.4,1),opacity .35s;
+  cursor:grab;user-select:none;
+}
+.deck-card:active{cursor:grabbing}
+.deck-card img,.deck-card .ph{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.deck-card::after{content:'♥';position:absolute;right:12px;bottom:8px;color:var(--rose);font-size:16px}
+.deck-controls{display:flex;align-items:center;gap:12px;margin-top:8px}
+.mini-btn{
+  background:rgba(255,255,255,.1);color:var(--gold);
+  border:1px solid rgba(245,201,123,.4);border-radius:20px;
+  padding:6px 14px;font-family:'Playfair Display',serif;font-size:12px;cursor:pointer;
+}
+.lightbox{
+  position:fixed;inset:0;background:rgba(16,6,11,.9);backdrop-filter:blur(6px);
+  z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox .polaroid{width:min(82vw,300px);height:min(95vw,350px)}
+.lb-close{
+  margin-top:16px;padding:9px 22px;border-radius:20px;border:1px solid var(--gold);
+  background:rgba(45,24,34,.9);color:var(--gold);font-family:'Playfair Display',serif;cursor:pointer;
+}
+
+/* 7 GRAND FIREWORKS FINALE */
+#fwCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.finale-card{
+  position:relative;z-index:3;
+  background:rgba(36,15,26,.78);border:1.5px solid var(--gold);
+  border-radius:22px;padding:24px 20px;max-width:330px;
+  box-shadow:0 20px 50px rgba(0,0,0,.75);backdrop-filter:blur(8px);
+}
+.finale-photo{
+  width:155px;height:180px;margin:0 auto 14px;transform:rotate(-2deg);
+}
+.big{
+  font-family:'Great Vibes',cursive;font-size:50px;color:var(--gold);
+  line-height:1.05;text-shadow:0 4px 22px rgba(255,94,132,.85);
+}
+
+.music{
+  position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:60;
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(45,24,34,.85);color:var(--gold);cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<div class="flash" id="flash"></div>
+<button class="music" id="mus">♫</button>
+<audio id="audio" loop src="music.mp3"></audio>
+
+<!-- 1 SECRET CODE LOCK -->
+<section class="scene on" id="s1">
+  <div class="polaroid" style="width:124px;height:144px;transform:rotate(-4deg)"><img id="s1-img" src="photos/1.jpg" onerror="this.className='ph';this.removeAttribute('src')"></div>
+  <div class="heart" style="margin-top:14px">♥</div>
+  <div class="sm" id="s1-title">Enter Your</div>
+  <div class="script" id="s1-script">Secret Code</div>
+  <div class="sub" id="s1-sub">Hint: her birthday (DDMM)</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+</section>
+
+<!-- 2 STARLIGHT WISH JAR -->
+<section class="scene" id="s2">
+  <div class="sm" id="s2-title">Make a Wish</div>
+  <div class="script" id="s2-script">Starlight Jar</div>
+  <div class="sub" id="s2-sub">Tap the magic jar to release all 5 birthday wishes ✨</div>
+  <div class="jar-wrap">
+    <div class="jar" id="magicJar">
+      <div class="jar-lid"></div>
+      <div class="jar-stars" id="jarStars"></div>
+    </div>
+  </div>
+  <div class="wish-banner" id="wishBanner">Tap the jar to catch a star ✨</div>
+  <button class="btn" id="b2" disabled>Continue →</button>
+</section>
+
+<!-- 3 VINYL RECORD PLAYER -->
+<section class="scene" id="s3">
+  <div class="sm" id="s3-title">A Song For</div>
+  <div class="script" id="s3-script">Your Special Day</div>
+  <div class="sub" id="s3-sub">Tap the golden vinyl disc to spin your birthday melody 🎶</div>
+  <div class="vinyl-box" id="vinylBox">
+    <div class="vinyl" id="vinylDisc"></div>
+    <div class="tonearm" id="tonearm"></div>
+  </div>
+  <div class="lyric-card" id="lyricText">"Tap the disc to play the magic..."</div>
+  <button class="btn" id="b3" disabled>Continue →</button>
+</section>
+
+<!-- 4 CINEMATIC FILM REEL -->
+<section class="scene" id="s4">
+  <div class="sm" id="s4-title">Golden Frames</div>
+  <div class="script" id="s4-script">Our Moments</div>
+  <div class="sub" id="s4-sub">Slide the film reel sideways • Tap any frame to zoom 🎞️</div>
+  <div class="film-track" id="filmTrack"></div>
+  <button class="btn" id="b4">Continue →</button>
+</section>
+
+<!-- 5 CRYSTAL BALL REVEAL -->
+<section class="scene" id="s5">
+  <div class="sm" id="s5-title">Hold To Reveal</div>
+  <div class="script" id="s5-script">Secret Note</div>
+  <div class="sub" id="s5-sub">Press & hold the crystal ball until it glows 🔮</div>
+  <div class="orb-wrap">
+    <div class="orb" id="crystalOrb">
+      <div class="orb-text" id="orbText">Press & Hold Here ♥</div>
+    </div>
+  </div>
+  <div class="orb-bar"><div class="orb-fill" id="orbFill"></div></div>
+  <button class="btn" id="b5" disabled>Continue →</button>
+</section>
+
+<!-- 6 CRAZY GANG SWIPEABLE CARD DECK -->
+<section class="scene" id="s6">
+  <div class="sm" id="s6-title">Memories With</div>
+  <div class="script" id="s6-script">Our Crazy Gang</div>
+  <div class="sub" id="s6-sub">Swipe card left/right for next • Tap to zoom ♥</div>
+  <div class="deck-stage" id="deckStage"></div>
+  <div class="deck-controls">
+    <span class="pill" id="deckCount" style="margin:0">1 / 15</span>
+    <button class="mini-btn" id="nextCardBtn">Next Photo ↻</button>
+  </div>
+  <button class="btn" id="b6">Continue →</button>
+</section>
+
+<!-- PHOTO ZOOM MODAL -->
+<div class="lightbox" id="lightbox">
+  <div class="polaroid" id="lbCard"></div>
+  <button class="lb-close" id="lbClose">Close ✕</button>
+</div>
+
+<!-- 7 GRAND FIREWORKS FINALE -->
+<section class="scene" id="final">
+  <canvas id="fwCanvas"></canvas>
+  <div class="finale-card">
+    <div class="polaroid finale-photo"><img id="final-img" src="photos/1.jpg" onerror="this.className='ph';this.removeAttribute('src')"></div>
+    <div class="big" id="big">Happy Birthday</div>
+    <div class="sub" id="final-msg" style="margin:10px auto 0">May every dream you hold turn into golden reality today and always! ✨🥂</div>
+  </div>
+</section>
+
+<script>
+const SITE_CONFIG = {
+  MUSIC_URL: "music.mp3",
+  PAGE_1_LOCK: {
+    code: "2511",
+    photoUrl: "photos/1.jpg",
+    titleSmall: "Enter Your",
+    titleBig: "Secret Code",
+    subtitle: "Hint: her birthday (DDMM)"
+  },
+  PAGE_2_WISH_JAR: {
+    titleSmall: "Make a Wish",
+    titleBig: "Starlight Jar",
+    subtitle: "Tap the magic jar to release all 5 birthday wishes ✨",
+    wishes: [
+      "✨ Endless happiness & pure smiles!",
+      "🌟 All your biggest dreams coming true!",
+      "💖 Good health, peace & boundless love!",
+      "🥂 Unforgettable adventures ahead!",
+      "🎂 Keep shining brighter every single year!"
+    ],
+    continueButtonText: "Continue →"
+  },
+  PAGE_3_VINYL: {
+    titleSmall: "A Song For",
+    titleBig: "Your Special Day",
+    subtitle: "Tap the golden vinyl disc to spin your birthday melody 🎶",
+    quotes: [
+      "\"Some souls make the whole world warmer just by existing.\"",
+      "\"Here's to laughter that echoes and memories that stay forever.\"",
+      "\"Today is all about celebrating the magic that is YOU! ♥\""
+    ],
+    continueButtonText: "Continue →"
+  },
+  PAGE_4_FILM_REEL: {
+    titleSmall: "Golden Frames",
+    titleBig: "Our Moments",
+    subtitle: "Slide the film reel sideways • Tap any frame to zoom 🎞️",
+    frames: [
+      { url: "photos/1.jpg", caption: "Pure Sunshine ♥" },
+      { url: "photos/2.jpg", caption: "Unforgettable Day ✨" },
+      { url: "photos/3.jpg", caption: "Best Vibes Only 🥂" },
+      { url: "photos/4.jpg", caption: "Forever Favs 💖" }
+    ],
+    continueButtonText: "Continue →"
+  },
+  PAGE_5_CRYSTAL: {
+    titleSmall: "Hold To Reveal",
+    titleBig: "Secret Note",
+    subtitle: "Press & hold the crystal ball until it glows 🔮",
+    secretMessage: "Ananya, you light up every room you walk into. Never stop smiling, never stop dreaming. Happy Birthday! ♥",
+    continueButtonText: "Continue →"
+  },
+  PAGE_6_CRAZY_GANG: {
+    titleSmall: "Memories With",
+    titleBig: "Our Crazy Gang",
+    subtitle: "Swipe card left/right for next • Tap to zoom ♥",
+    photos: [
+      "photos/1.jpg","photos/2.jpg","photos/3.jpg","photos/4.jpg","photos/5.jpg",
+      "photos/6.jpg","photos/7.jpg","photos/8.jpg","photos/9.jpg","photos/10.jpg",
+      "photos/11.jpg","photos/12.jpg","photos/13.jpg","photos/14.jpg","photos/15.jpg"
+    ],
+    continueButtonText: "Continue →"
+  },
+  PAGE_7_FINAL: {
+    photoUrl: "photos/1.jpg",
+    bigWishText: "Happy Birthday",
+    finalSubText: "May every dream you hold turn into golden reality today and always! ✨🥂"
+  }
+};
+
+const $=id=>document.getElementById(id);
+const img=s=>`<img src="${s}" onerror="this.className='ph';this.removeAttribute('src')">`;
+
+$('audio').src=SITE_CONFIG.MUSIC_URL;
+
+// Apply Config Texts
+$('s1-img').src=SITE_CONFIG.PAGE_1_LOCK.photoUrl;
+$('s1-title').textContent=SITE_CONFIG.PAGE_1_LOCK.titleSmall;
+$('s1-script').textContent=SITE_CONFIG.PAGE_1_LOCK.titleBig;
+$('s1-sub').textContent=SITE_CONFIG.PAGE_1_LOCK.subtitle;
+
+$('s2-title').textContent=SITE_CONFIG.PAGE_2_WISH_JAR.titleSmall;
+$('s2-script').textContent=SITE_CONFIG.PAGE_2_WISH_JAR.titleBig;
+$('s2-sub').textContent=SITE_CONFIG.PAGE_2_WISH_JAR.subtitle;
+$('b2').textContent=SITE_CONFIG.PAGE_2_WISH_JAR.continueButtonText;
+
+$('s3-title').textContent=SITE_CONFIG.PAGE_3_VINYL.titleSmall;
+$('s3-script').textContent=SITE_CONFIG.PAGE_3_VINYL.titleBig;
+$('s3-sub').textContent=SITE_CONFIG.PAGE_3_VINYL.subtitle;
+$('b3').textContent=SITE_CONFIG.PAGE_3_VINYL.continueButtonText;
+
+$('s4-title').textContent=SITE_CONFIG.PAGE_4_FILM_REEL.titleSmall;
+$('s4-script').textContent=SITE_CONFIG.PAGE_4_FILM_REEL.titleBig;
+$('s4-sub').textContent=SITE_CONFIG.PAGE_4_FILM_REEL.subtitle;
+$('b4').textContent=SITE_CONFIG.PAGE_4_FILM_REEL.continueButtonText;
+
+$('s5-title').textContent=SITE_CONFIG.PAGE_5_CRYSTAL.titleSmall;
+$('s5-script').textContent=SITE_CONFIG.PAGE_5_CRYSTAL.titleBig;
+$('s5-sub').textContent=SITE_CONFIG.PAGE_5_CRYSTAL.subtitle;
+$('b5').textContent=SITE_CONFIG.PAGE_5_CRYSTAL.continueButtonText;
+
+$('s6-title').textContent=SITE_CONFIG.PAGE_6_CRAZY_GANG.titleSmall;
+$('s6-script').textContent=SITE_CONFIG.PAGE_6_CRAZY_GANG.titleBig;
+$('s6-sub').textContent=SITE_CONFIG.PAGE_6_CRAZY_GANG.subtitle;
+$('b6').textContent=SITE_CONFIG.PAGE_6_CRAZY_GANG.continueButtonText;
+
+$('final-img').src=SITE_CONFIG.PAGE_7_FINAL.photoUrl;
+$('big').textContent=SITE_CONFIG.PAGE_7_FINAL.bigWishText;
+$('final-msg').textContent=SITE_CONFIG.PAGE_7_FINAL.finalSubText;
+
+// Floating Golden Stardust
+for(let i=0;i<24;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=8+Math.random()*10+'s';
+  p.style.animationDelay=-Math.random()*15+'s';
+  p.style.transform=`scale(${.5+Math.random()})`;
+  $('petals').appendChild(p);
+}
+
+// Safe Fullscreen on first tap
+function enterFullScreen(){
+  try{
+    const el=document.documentElement;
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+      const req=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen;
+      if(req)req.call(el).catch(()=>{});
+    }
+  }catch(e){}
+}
+document.addEventListener('pointerdown',enterFullScreen,{once:true});
+document.addEventListener('click',enterFullScreen,{once:true});
+document.addEventListener('touchstart',enterFullScreen,{once:true,passive:true});
+
+let cur='s1';
+const init={};
+function go(id){
+  $('flash').classList.add('go');
+  setTimeout(()=>{
+    $(cur).classList.remove('on');
+    $(id).classList.add('on');
+    cur=id;
+    $('flash').classList.remove('go');
+    if(init[id])init[id]();
+  },400);
+}
+
+$('mus').onclick=()=>{
+  const a=$('audio');
+  if(!a.src||a.src.endsWith('/'))return;
+  a.paused?a.play().catch(()=>{}):a.pause();
+};
+
+// 1 SECRET KEYPAD
+let entry="";
+["1","2","3","4","5","6","7","8","9","⌫","0","♥"].forEach(k=>{
+  const b=document.createElement('button');
+  b.textContent=k;
+  b.onclick=()=>{
+    if(k==="⌫")entry=entry.slice(0,-1);
+    else if(k!=="♥"&&entry.length<4)entry+=k;
+    [...$('dots').children].forEach((d,i)=>d.classList.toggle('f',i<entry.length));
+    if(entry.length===4){
+      if(entry===SITE_CONFIG.PAGE_1_LOCK.code){
+        $('audio').play().catch(()=>{});
+        setTimeout(()=>go('s2'),280);
+      }else{
+        $('pad').classList.add('shake');
+        setTimeout(()=>{
+          $('pad').classList.remove('shake');
+          entry="";
+          [...$('dots').children].forEach(d=>d.classList.remove('f'));
+        },450);
+      }
+    }
+  };
+  $('pad').appendChild(b);
+});
+
+// 2 STARLIGHT WISH JAR
+const wishes=SITE_CONFIG.PAGE_2_WISH_JAR.wishes;
+let wishIdx=0;
+wishes.forEach(()=>{
+  const st=document.createElement('span');
+  st.className='j-star';
+  st.textContent='✦';
+  $('jarStars').appendChild(st);
+});
+$('magicJar').onclick=()=>{
+  if(wishIdx>=wishes.length)return;
+  $('jarStars').children[wishIdx].classList.add('used');
+  $('wishBanner').textContent=wishes[wishIdx];
+  wishIdx++;
+  if(wishIdx===wishes.length){
+    $('b2').disabled=false;
+  }
+};
+$('b2').onclick=()=>go('s3');
+
+// 3 VINYL RECORD PLAYER
+let vinylSpinning=false,quoteIdx=0,quoteTimer=null;
+$('vinylBox').onclick=()=>{
+  vinylSpinning=!vinylSpinning;
+  $('vinylDisc').classList.toggle('spin',vinylSpinning);
+  $('tonearm').classList.toggle('play',vinylSpinning);
+  if(vinylSpinning){
+    $('audio').play().catch(()=>{});
+    const quotes=SITE_CONFIG.PAGE_3_VINYL.quotes;
+    $('lyricText').textContent=quotes[quoteIdx%quotes.length];
+    $('b3').disabled=false;
+    clearInterval(quoteTimer);
+    quoteTimer=setInterval(()=>{
+      quoteIdx++;
+      $('lyricText').textContent=quotes[quoteIdx%quotes.length];
+    },3200);
+  }else{
+    clearInterval(quoteTimer);
+  }
+};
+$('b3').onclick=()=>{clearInterval(quoteTimer);go('s4')};
+
+// 4 CINEMATIC FILM REEL
+init.s4=()=>{
+  const track=$('filmTrack');
+  if(track.children.length)return;
+  SITE_CONFIG.PAGE_4_FILM_REEL.frames.forEach(item=>{
+    const f=document.createElement('div');
+    f.className='film-frame';
+    f.innerHTML=`${img(item.url)}<div class="film-cap">${item.caption}</div>`;
+    f.onclick=()=>{
+      $('lbCard').innerHTML=img(item.url);
+      $('lightbox').classList.add('on');
+    };
+    track.appendChild(f);
+  });
+};
+$('b4').onclick=()=>go('s5');
+
+// 5 CRYSTAL BALL HOLD TO REVEAL
+let orbProgress=0,orbTimer=null,orbDone=false;
+const orb=$('crystalOrb'),orbFill=$('orbFill');
+function startOrb(e){
+  e.preventDefault();
+  if(orbDone)return;
+  orb.classList.add('charging');
+  clearInterval(orbTimer);
+  orbTimer=setInterval(()=>{
+    orbProgress+=4;
+    orbFill.style.width=Math.min(100,orbProgress)+'%';
+    if(orbProgress>=100){
+      clearInterval(orbTimer);
+      orbDone=true;
+      orb.classList.remove('charging');
+      $('orbText').textContent=SITE_CONFIG.PAGE_5_CRYSTAL.secretMessage;
+      $('b5').disabled=false;
+    }
+  },45);
+}
+function stopOrb(){
+  if(orbDone)return;
+  orb.classList.remove('charging');
+  clearInterval(orbTimer);
+  orbProgress=0;
+  orbFill.style.width='0%';
+}
+orb.addEventListener('pointerdown',startOrb);
+window.addEventListener('pointerup',stopOrb);
+orb.addEventListener('pointercancel',stopOrb);
+$('b5').onclick=()=>go('s6');
+
+// 6 CRAZY GANG SWIPEABLE CARD DECK
+let deckBuilt=false,deckIdx=0;
+const gangPhotos=SITE_CONFIG.PAGE_6_CRAZY_GANG.photos;
+function renderDeck(){
+  const stage=$('deckStage');
+  stage.innerHTML='';
+  $('deckCount').textContent=`${deckIdx+1} / ${gangPhotos.length}`;
+  // Show top 3 cards stacked
+  for(let offset=Math.min(2,gangPhotos.length-1);offset>=0;offset--){
+    const idx=(deckIdx+offset)%gangPhotos.length;
+    const card=document.createElement('div');
+    card.className='deck-card';
+    card.innerHTML=img(gangPhotos[idx]);
+    const rot=offset===0?0:(offset===1?-4:4);
+    const scale=1-offset*0.04;
+    const ty=offset*6;
+    card.style.transform=`translateY(${ty}px) scale(${scale}) rotate(${rot}deg)`;
+    card.style.zIndex=10-offset;
+    if(offset===0){
+      let sx=0,dx=0,dragging=false,moved=false;
+      card.onpointerdown=e=>{
+        dragging=true;moved=false;sx=e.clientX;dx=0;
+        card.style.transition='none';
+        card.setPointerCapture(e.pointerId);
+      };
+      card.onpointermove=e=>{
+        if(!dragging)return;
+        dx=e.clientX-sx;
+        if(Math.abs(dx)>6)moved=true;
+        card.style.transform=`translateX(${dx}px) rotate(${dx*0.08}deg)`;
+      };
+      const finishSwipe=()=>{
+        if(!dragging)return;
+        dragging=false;
+        card.style.transition='transform .4s ease,opacity .35s';
+        if(Math.abs(dx)>65){
+          card.style.transform=`translateX(${dx>0?320:-320}px) rotate(${dx>0?24:-24}deg)`;
+          card.style.opacity='0';
+          setTimeout(()=>{deckIdx=(deckIdx+1)%gangPhotos.length;renderDeck()},240);
+        }else{
+          card.style.transform='translateY(0) scale(1) rotate(0deg)';
+          if(!moved){
+            $('lbCard').innerHTML=img(gangPhotos[idx]);
+            $('lightbox').classList.add('on');
+          }
+        }
+      };
+      card.onpointerup=finishSwipe;
+      card.onpointercancel=finishSwipe;
+    }
+    stage.appendChild(card);
+  }
+}
+init.s6=()=>{
+  if(!deckBuilt){deckBuilt=true;renderDeck();}
+};
+$('nextCardBtn').onclick=()=>{
+  deckIdx=(deckIdx+1)%gangPhotos.length;
+  renderDeck();
+};
+$('lbClose').onclick=()=>$('lightbox').classList.remove('on');
+$('lightbox').onclick=e=>{if(e.target===$('lightbox'))$('lightbox').classList.remove('on')};
+$('b6').onclick=()=>go('final');
+
+// 7 GRAND FIREWORKS FINALE
+init.final=()=>{
+  const cv=$('fwCanvas'),ctx=cv.getContext('2d');
+  function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  const sparks=[];
+  const colors=['#f5c97b','#ff5e84','#ffa3b8','#ffffff','#ffd166'];
+  function burst(){
+    const cx=Math.random()*cv.width*0.8+cv.width*0.1;
+    const cy=Math.random()*cv.height*0.45+cv.height*0.1;
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<36;i++){
+      const ang=(Math.PI*2/36)*i;
+      const spd=1.5+Math.random()*3.2;
+      sparks.push({x:cx,y:cy,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:1,col});
+    }
+  }
+  burst();
+  setInterval(()=>{if(cur==='final')burst()},1100);
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let i=sparks.length-1;i>=0;i--){
+      const s=sparks[i];
+      s.x+=s.vx;s.y+=s.vy;s.vy+=0.04;s.life-=0.018;
+      if(s.life<=0){sparks.splice(i,1);continue;}
+      ctx.globalAlpha=s.life;
+      ctx.fillStyle=s.col;
+      ctx.beginPath();ctx.arc(s.x,s.y,2.4,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(cur==='final')requestAnimationFrame(loop);
+  }
+  loop();
+};
+</script>
+</body>
+</html>
